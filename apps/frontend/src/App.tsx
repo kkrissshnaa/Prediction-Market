@@ -1,5 +1,6 @@
 import { useUser } from './hooks/useUser';
 import { useSupabase } from './hooks/useSupabase';
+import axios from 'axios';
 
 function App() {
   const supabase = useSupabase();
@@ -19,6 +20,18 @@ function App() {
     }}>Log Out</button>
     }
     {JSON.stringify(claims)}
+
+    <button onClick={async ()=>{
+      await supabase.auth.getSession().then(r =>{ 
+      axios.post("http://localhost:3000/buy",{
+
+      }, {
+        headers:{
+          Authorization: r.data.session.access_token
+        }
+      })
+      })
+    }}> Buy </button>
   </div>
 }
 
